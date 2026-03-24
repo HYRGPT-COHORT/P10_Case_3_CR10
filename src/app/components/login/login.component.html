@@ -1,0 +1,103 @@
+<style>
+  .login-page {
+    min-height: 100vh;
+    background: #fcfcfe; /* page background */
+    display: flex;
+    align-items: center;
+  }
+  .login-card-header {
+    background: #3671bd !important; /* header background */
+    color: #ffffff !important;
+  }
+  .login-btn {
+    background: #3d86e5; /* button background */
+    border-color: #1d4f91;
+    color: #ffffff;
+  }
+  .login-btn:hover {
+    background: #245a94;
+    border-color: #245a94;
+    color: #ffffff;
+  }
+  .login-footer {
+    color: #a4b8d2;
+  }
+  .login-link {
+    color: #0f6292;
+  }
+</style>
+
+<div class="login-page" >
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+          <div class="card-header text-center fw-semibold login-card-header">
+            Issue Tracking System
+          </div>
+
+          <div class="card-body bg-white text-dark">
+            <h5 class="text-center mb-4">Login</h5>
+
+            @if (error) {
+              <div class="alert alert-danger" role="alert">
+                {{ error }}
+              </div>
+            }
+
+            <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" novalidate>
+              <div class="mb-3">
+                <label class="form-label">Email address</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  name="email"
+                  [(ngModel)]="model.email"
+                  #email="ngModel"
+                  required
+                  email
+                  placeholder="Enter email"
+                  [class.is-invalid]="email.invalid && (email.touched || submitted)"
+                />
+                @if (email.invalid && (email.touched || submitted)) {
+                  <div class="invalid-feedback d-block">
+                    Please enter a valid email.
+                  </div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  name="password"
+                  [(ngModel)]="model.password"
+                  #password="ngModel"
+                  required
+                  minlength="6"
+                  placeholder="Password"
+                  [class.is-invalid]="password.invalid && (password.touched || submitted)"
+                />
+                @if (password.invalid && (password.touched || submitted)) {
+                  <div class="invalid-feedback d-block">
+                    Password is required (min 6 chars).
+                  </div>
+                }
+              </div>
+
+              <button class="btn w-100 login-btn" type="submit">
+                Login
+              </button>
+
+              <div class="text-center mt-3 small login-footer">
+                <span>Don't have an account?</span>
+                <a routerLink="/signup" class="ms-1 text-decoration-none login-link fw-semibold">Signup</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

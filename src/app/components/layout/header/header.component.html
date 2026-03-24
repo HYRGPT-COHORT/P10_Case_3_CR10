@@ -1,0 +1,16 @@
+<header class="app-header bg-primary text-white shadow-sm">
+  <div class="bg-primary text-white container-fluid d-flex align-items-center gap-3">
+    <div class="flex-grow-1" *ngIf="showSearch">
+      <div class="search-wrap bg-primary text-white">
+        <input
+          class="form-control search-input"
+          [placeholder]="searchPlaceholder"
+          [(ngModel)]="term"
+          (ngModelChange)="onTermChange($event)"
+        />
+      </div>
+    </div>
+
+    <div class="ms-auto fw-semibold app-title">{{ title }}</div>
+  </div>
+</header>

@@ -1,0 +1,128 @@
+<style>
+  .signup-page {
+    background: #f8f9fa; /* page background */
+  }
+  .signup-card-header {
+    background: #1f62e7; /* header background */
+    color: #ffffff;
+  }
+  .signup-btn {
+    background: #1f62e7; /* button background */
+    border-color: #394f6b;
+    color: #ffffff;
+  }
+  .signup-footer {
+    color: #93969a; /* footer text */
+  }
+  .signup-link {
+    color: #243e4d; /* link color */
+  }
+</style>
+
+<div class="min-vh-100 d-flex align-items-center justify-content-center py-4 signup-page">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+        <div class="card shadow-sm border-0">
+          <div class="card-header text-center fw-semibold signup-card-header">
+            Issue Tracking System
+          </div>
+
+          <div class="card-body p-4 bg-white">
+            <h4 class="text-center mb-4">Signup</h4>
+
+            <form [formGroup]="form" (ngSubmit)="submit()">
+              <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter name"
+                  formControlName="name"
+                  [class.is-invalid]="isInvalid('name')"
+                />
+                <div class="invalid-feedback" *ngIf="isInvalid('name')">
+                  Name is required (min 2 chars).
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Email address</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="Enter email"
+                  formControlName="email"
+                  [class.is-invalid]="isInvalid('email')"
+                />
+                <div class="invalid-feedback" *ngIf="isInvalid('email')">
+                  Enter a valid email.
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="Password"
+                  formControlName="password"
+                  [class.is-invalid]="isInvalid('password')"
+                />
+                <div class="invalid-feedback" *ngIf="isInvalid('password')">
+                  Password is required (min 6 chars).
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Profile</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Provide profile image URL"
+                  formControlName="profile"
+                  [class.is-invalid]="isInvalid('profile')"
+                />
+                <div class="invalid-feedback" *ngIf="isInvalid('profile')">
+                  Profile image URL must start with http(s).
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Role</label>
+                <select
+                  class="form-select"
+                  formControlName="role"
+                  [class.is-invalid]="isInvalid('role')"
+                >
+                  <option [ngValue]="null" disabled>Select your role</option>
+                  <option *ngFor="let r of roles" [ngValue]="r.value">{{ r.label }}</option>
+                </select>
+                <div class="invalid-feedback" *ngIf="isInvalid('role')">
+                  Role is required.
+                </div>
+              </div>
+
+              <div class="alert alert-danger py-2" *ngIf="serverError">
+                {{ serverError }}
+              </div>
+
+              <button
+                type="submit"
+                class="btn w-100 fw-semibold signup-btn"
+                [disabled]="form.invalid || submitting"
+              >
+                {{ submitting ? 'Signing up...' : 'Signup' }}
+              </button>
+            </form>
+
+            <div class="text-center mt-3 small signup-footer">
+              Already have an account?
+              <a routerLink="/login" class="text-decoration-none signup-link">Login</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

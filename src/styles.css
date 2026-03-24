@@ -1,0 +1,8 @@
+:root{
+  --its-yellow:#f5b400;
+  --its-dark:#1f232a;
+}
+
+html, body { height: 100%; }
+body { background:#f6f7f9; }
+

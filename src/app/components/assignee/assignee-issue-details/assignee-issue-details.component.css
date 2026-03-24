@@ -1,0 +1,33 @@
+.breadcrumbs a:hover { text-decoration: underline; }
+
+.issue-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #f3b400;
+}
+
+.section-label {
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.desc-text {
+  margin-top: 6px;
+  color: rgba(0,0,0,0.75);
+  line-height: 1.35;
+}
+
+.status-select {
+  max-width: 260px;
+  border: 2px solid rgba(99, 164, 255, 0.35);
+  box-shadow: 0 0 0 3px rgba(99, 164, 255, 0.12);
+}
+
+.details-title {
+  font-weight: 800;
+  color: rgba(0,0,0,0.75);
+}
+
+.detail-row { margin: 4px 0; }
+.k { font-weight: 700; }
+.v { margin-left: 6px; }

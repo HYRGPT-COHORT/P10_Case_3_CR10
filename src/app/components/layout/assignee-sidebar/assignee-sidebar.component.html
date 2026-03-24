@@ -1,0 +1,26 @@
+<aside class="assignee-sidebar">
+  <div class="profile">
+    <div class="avatar">
+      <img
+        [src]="avatarSrc"
+        (error)="onImgError($event)"
+        class="rounded-circle border border-3 border-warning mb-2"
+        width="80"
+        height="80"
+        alt=""
+      />
+    </div>
+
+    <div class="name">{{ name }}</div>
+    <div class="email">{{ email }}</div>
+
+    <div class="counts">
+      <div class="count-num">{{ issuesAssigned }}</div>
+      <div class="count-label">Issues Assigned</div>
+    </div>
+
+    <button type="button" class="btn btn-outline-warning w-100 mt-3" (click)="logout()">
+      Logout
+    </button>
+  </div>
+</aside>

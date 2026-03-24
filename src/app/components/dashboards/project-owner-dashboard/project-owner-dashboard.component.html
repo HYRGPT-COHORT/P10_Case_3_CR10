@@ -1,0 +1,165 @@
+@if (!loading && !loadError && projects.length === 0) {
+  <app-no-projects></app-no-projects>
+}
+
+<!-- Error -->
+@if (loadError) {
+  <div class="alert alert-danger">{{ loadError }}</div>
+}
+
+<!-- Dashboard -->
+@if (projects.length > 0) {
+  <div>
+    <!-- SEARCH BAR HEADER (added) -->
+    <div
+      class="bg-primary text-white d-flex align-items-center gap-3 mb-3"
+      style="padding:10px 12px; border-radius:6px;"
+    >
+      <div class="flex-grow-1">
+        <div class="input-group">
+          <input
+            #searchBox
+            type="text"
+            class="form-control"
+            placeholder="Search issue by summary or description"
+            (input)="onSearchChange(searchBox.value)"
+          />
+          <span class="input-group-text">🔍</span>
+        </div>
+      </div>
+
+      <div class="fw-semibold text-dark" style="white-space:nowrap;"></div>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-between mb-2">
+      <div class="fw-semibold">PROJECT DASHBOARD</div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-body">
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-lg-6">
+            <label class="form-label">Project Name</label>
+            <select
+              class="form-select"
+              [ngModel]="selectedProjectId"
+              (ngModelChange)="onProjectChange($event)"
+            >
+              @for (p of projects; track p.projectId) {
+                <option [ngValue]="p.projectId">{{ p.projectName }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <label class="form-label">Project Owner Name</label>
+            <div class="form-control bg-light">{{ ownerName }}</div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="small text-muted">
+              Start Date: <span class="fw-semibold">{{ startDateLabel }}</span>
+              <span class="mx-2">|</span>
+              End Date: <span class="fw-semibold">{{ endDateLabel }}</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-3">
+            <label class="form-label">Filter by Assignee</label>
+            <select class="form-select" #assigneeFilter (change)="onAssigneeFilterChange(assigneeFilter.value)">
+              <option value="ALL">All</option>
+              @for (a of assigneeOptions; track a.id) {
+                <option [value]="a.id">{{ a.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-12 col-lg-3">
+            <label class="form-label">Filter by Priority</label>
+            <select
+              class="form-select"
+              #priorityFilter
+              (change)="onPriorityFilterChange(priorityFilter.value)"
+            >
+              @for (p of priorityOptions; track p) {
+                <option [value]="p">{{ p }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @if (loading) {
+      <div class="text-muted">Loading…</div>
+    }
+
+    @if (!loading) {
+      <div class="row g-3">
+        @for (col of board; track col.uiKey) {
+          @let list = issuesFor(col);
+
+          <div class="col-12 col-lg">
+            <div class="board-col">
+              <div class="board-col-header" [style.borderTopColor]="col.color">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="fw-semibold">{{ col.title }}</div>
+                  <span class="badge bg-secondary">{{ list.length }}</span>
+                </div>
+              </div>
+
+              <div class="board-col-body">
+                @if (list.length === 0) {
+                  <div class="text-muted small p-2">No issues</div>
+                }
+
+                @for (i of list; track i.id) {
+                  <div class="card issue-card mb-2">
+                    <div class="card-body p-2">
+                      <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                          <div class="small text-muted">Id: {{ i.id }}</div>
+                          <div class="small text-muted">{{ formatDate(i.createdOn) }}</div>
+                        </div>
+
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-outline-primary"
+                          [routerLink]="['/owner/issues', i.id, 'edit']"
+                        >
+                          Edit
+                        </button>
+                      </div>
+
+                      <div class="fw-semibold mt-1">{{ i.summary }}</div>
+                      <div class="small text-muted mt-1 clamp-2">{{ i.description }}</div>
+
+                      <div class="d-flex align-items-center justify-content-between mt-2">
+                        <div class="d-flex align-items-center gap-2">
+                          <!-- UPDATED: initials-only avatar (no <img>) -->
+                          <div class="mini-avatar" aria-hidden="true">
+                            <div class="mini-initials">
+                              {{ avatarLetter($any(i).assigneeName) }}
+                            </div>
+                          </div>
+
+                          <div class="small">
+                            {{ $any(i).assigneeName || ('User #' + i.assignee) }}
+                          </div>
+                        </div>
+
+                        <span class="badge" [ngClass]="priorityBadgeClass(i.priority)">
+                          {{ i.priority }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+}

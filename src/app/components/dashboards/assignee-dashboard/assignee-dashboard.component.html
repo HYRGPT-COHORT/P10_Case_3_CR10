@@ -1,0 +1,55 @@
+<div class="fw-semibold mb-3">ASSIGNEE DASHBOARD</div>
+
+@if (error) { <div class="alert alert-danger">{{ error }}</div> }
+@if (loading) { <div class="text-muted">Loading…</div> }
+
+@if (!loading) {
+  <div class="row g-3">
+    @for (c of cols; track c.uiKey) {
+      @let list = issuesFor(c);
+
+      <div class="col-12 col-lg-3">
+        <div class="board-col">
+          <div class="board-col-header" [style.borderTopColor]="c.color">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="fw-semibold">{{ c.title }}</div>
+              <span class="badge bg-secondary">{{ list.length }}</span>
+            </div>
+          </div>
+
+          <div class="board-col-body">
+            @if (list.length === 0) {
+              <div class="text-muted small p-2">No issues</div>
+            }
+
+            @for (i of list; track i.id) {
+              <div class="card issue-card mb-2 issue-click" (click)="openIssue(i)">
+                <div class="card-body p-2">
+                  <div class="d-flex justify-content-between small text-muted">
+                    <span>Id: {{ i.id }}</span>
+                    <span>{{ formatDate(i.createdOn) }}</span>
+                  </div>
+
+                  <div class="fw-semibold mt-1">{{ i.summary }}</div>
+                  <div class="small text-muted mt-1 clamp-2">{{ i.description }}</div>
+
+                  <div class="d-flex align-items-center justify-content-between mt-2">
+                    <span class="badge" [ngClass]="priorityBadgeClass(i.priority)">{{ i.priority }}</span>
+
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-primary"
+                      (click)="$event.stopPropagation(); openIssue(i)"
+                    >
+                      Update
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}

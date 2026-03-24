@@ -1,0 +1,75 @@
+@if (loading) {
+  <div class="text-muted">Loading…</div>
+}
+
+@if (!loading && error) {
+  <div class="alert alert-danger">{{ error }}</div>
+}
+
+@if (!loading && issue) {
+  <div class="breadcrumbs small text-muted mb-2">
+    <a class="link-secondary" (click)="backToDashboard()" style="cursor:pointer; text-decoration:none;">Issue Dashboard</a>
+    <span class="mx-2">/</span>
+    <span>Issue Details</span>
+  </div>
+
+  <div class="issue-title mb-3">{{ issue.summary }}</div>
+
+  @if (success) { <div class="alert alert-success py-2">{{ success }}</div> }
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body">
+      <div class="row g-4 align-items-start">
+        <div class="col-12 col-lg-7">
+          <div class="section-label">Description :</div>
+          <div class="desc-text">{{ issue.description }}</div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <label class="section-label d-block mb-2">Status</label>
+          <select class="form-select" [(ngModel)]="selectedStatusKey" (ngModelChange)="onStatusKeyChange($event)">
+              @for (opt of statusOptions; track opt.key) {
+                <option [ngValue]="opt.key">{{ opt.label }}</option>
+              }
+          </select>
+
+          <div class="small text-muted mt-2">
+            Created: <span class="fw-semibold">{{ formatDate(issue.createdOn) }}</span>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="details-title mb-2">Details</div>
+
+          <div class="row g-2">
+            <div class="col-12 col-md-6">
+              <div class="detail-row"><span class="k">Type:</span> <span class="v">{{ issue.type }}</span></div>
+              <div class="detail-row"><span class="k">Tags:</span> <span class="v">{{ tagsDisplay }}</span></div>
+              <div class="detail-row"><span class="k">Story Points:</span> <span class="v">{{ storyPointsValue }}</span></div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="detail-row"><span class="k">Sprint:</span> <span class="v">{{ issue.sprint }}</span></div>
+              <div class="detail-row"><span class="k">Priority:</span> <span class="v">{{ issue.priority }}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          @if (!error) {
+            <div class="text-center mt-2">
+              <button
+                type="button"
+                class="btn btn-warning px-4"
+                [disabled]="!dirty || saving"
+                (click)="saveUpdates()"
+              >
+                {{ saving ? 'Saving…' : 'Save Updates' }}
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

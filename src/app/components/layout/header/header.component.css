@@ -1,0 +1,19 @@
+.app-header {
+  background: #a94fee; 
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.search-wrap {
+  max-width: 780px;
+}
+
+.search-input {
+  height: 42px;
+  border-radius: 8px;
+}
+
+.app-title {
+  white-space: nowrap;
+  font-size: 18px;
+}

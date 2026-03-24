@@ -1,0 +1,25 @@
+<div class="d-flex flex-column min-vh-100 bg-light">
+  @if (showAuthShell) {
+    <header class="bg-primary text-white shadow-sm">
+      <div class="container py-3">
+        <h1 class="h4 mb-0 text-center">Issue Tracking System</h1>
+      </div>
+    </header>
+
+    <main class="flex-grow-1 py-4">
+      <div class="container">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+
+    <footer class="bg-light border-top mt-auto">
+      <div class="container py-3 text-center text-muted small">
+        &copy; 2026 Issue Tracking System. All rights reserved.
+      </div>
+    </footer>
+  } @else {
+    <main class="flex-grow-1 p-0 m-0">
+      <router-outlet></router-outlet>
+    </main>
+  }
+</div>

@@ -1,0 +1,43 @@
+<style>
+  :root{
+    --page-bg:#020c1f;
+    --brand:#0b2f5d;
+    --brand-hover:#245a94;
+    --footer:#a4b8d2;
+    --link:#0f6292;
+  }
+
+  .owner-layout{
+    min-height: 100vh;
+    background: var(--page-bg);
+  }
+
+  .owner-main{
+    padding: 16px;
+    color: var(--brand);
+  }
+  .owner-content{
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+</style>
+
+<div class="d-flex owner-layout">
+  <app-sidebar
+    [name]="name"
+    [email]="email"
+    [photoUrl]="photoUrl"
+    [projectsCount]="projectsCount"
+    [issuesCount]="issuesCount"
+  ></app-sidebar>
+
+  <div class="flex-grow-1 d-flex flex-column bg-white">
+    <app-header title="Issue Tracking System"></app-header>
+
+    <main class="owner-main flex-grow-1">
+      <div class="owner-content">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>

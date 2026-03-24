@@ -1,0 +1,131 @@
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <div class="fw-semibold mb-3">EDIT ISSUE</div>
+
+    <div *ngIf="loading" class="alert alert-info">Loading issue...</div>
+    <div *ngIf="message" class="alert alert-success">{{ message }}</div>
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+    <form *ngIf="!loading" #f="ngForm" (ngSubmit)="onSubmit(f)" novalidate>
+      <div class="row g-3">
+        <!-- Summary -->
+        <div class="col-12 col-md-8">
+          <label class="form-label">Summary</label>
+          <input
+            class="form-control"
+            name="summary"
+            [(ngModel)]="model.summary"
+            required
+            minlength="5"
+            maxlength="100"
+          />
+          <small class="text-danger" *ngIf="f.submitted && (f.controls['summary']?.invalid)">
+            Summary must be 5–100 characters.
+          </small>
+        </div>
+
+        <!-- Project -->
+        <div class="col-12 col-md-4">
+          <label class="form-label">Project</label>
+          <select class="form-select" name="projectId" [(ngModel)]="model.projectId" required>
+            <option [ngValue]="null" disabled>Select project</option>
+            <option *ngFor="let p of projects" [ngValue]="p.projectId">{{ p.projectName }}</option>
+          </select>
+        </div>
+
+        <!-- Type -->
+        <div class="col-12 col-md-4">
+          <label class="form-label">Type</label>
+          <select class="form-select" name="type" [(ngModel)]="model.type" required>
+            <option *ngFor="let t of types" [ngValue]="t">{{ t }}</option>
+          </select>
+        </div>
+
+        <!-- Priority -->
+        <div class="col-12 col-md-4">
+          <label class="form-label">Priority</label>
+          <select class="form-select" name="priority" [(ngModel)]="model.priority" required>
+            <option *ngFor="let p of priorities" [ngValue]="p">{{ p }}</option>
+          </select>
+        </div>
+
+        <!-- Status -->
+        <div class="col-12 col-md-4">
+          <label class="form-label">Status</label>
+          <select class="form-select" name="status" [(ngModel)]="model.status" required>
+            <option *ngFor="let s of statuses" [ngValue]="s">{{ s }}</option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div class="col-12">
+          <label class="form-label">Description</label>
+          <textarea
+            class="form-control"
+            rows="4"
+            name="description"
+            [(ngModel)]="model.description"
+            required
+            minlength="10"
+            maxlength="500"
+          ></textarea>
+          <small class="text-danger" *ngIf="f.submitted && (f.controls['description']?.invalid)">
+            Description must be 10–500 characters.
+          </small>
+        </div>
+
+        <!-- Assignee -->
+        <div class="col-12 col-md-6">
+          <label class="form-label">Assignee</label>
+          <select class="form-select" name="assigneeId" [(ngModel)]="model.assigneeId" required>
+            <option [ngValue]="null" disabled>Select assignee</option>
+            <option *ngFor="let a of assignees" [ngValue]="a.userId">{{ a.name }}</option>
+          </select>
+        </div>
+
+        <!-- Sprint -->
+        <div class="col-12 col-md-3">
+          <label class="form-label">Sprint</label>
+          <input
+            class="form-control"
+            type="number"
+            name="sprint"
+            [(ngModel)]="model.sprint"
+            required
+            min="1"
+            step="1"
+          />
+        </div>
+
+        <!-- Story Point -->
+        <div class="col-12 col-md-3">
+          <label class="form-label">Story Point</label>
+          <input
+            class="form-control"
+            type="number"
+            name="storyPoints"
+            [(ngModel)]="model.storyPoints"
+            required
+            min="1"
+            step="1"
+          />
+        </div>
+
+        <!-- Tags -->
+        <div class="col-12">
+          <label class="form-label">Tags (comma separated)</label>
+          <input class="form-control" name="tags" [(ngModel)]="model.tags" />
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mt-3">
+        <button class="btn btn-warning" type="submit" [disabled]="f.invalid || submitting">
+          {{ submitting ? 'Saving...' : 'EDIT' }}
+        </button>
+        <button class="btn btn-outline-secondary" type="button" (click)="onReset(f)" [disabled]="submitting">
+          RESET
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

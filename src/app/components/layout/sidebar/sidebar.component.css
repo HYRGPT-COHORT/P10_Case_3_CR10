@@ -1,0 +1,31 @@
+.its-sidebar{
+  width: 260px;
+  min-height: calc(100vh - 0px);
+  background: var(--its-dark);
+  border-right: 1px solid rgba(255,255,255,.06);
+}
+.avatar{
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #0f141b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border: 2px solid rgba(255,255,255,.15);
+}
+.avatar img{ width:100%; height:100%; object-fit:cover; }
+.initials{ color:#fff; font-weight:700; font-size: 22px; }
+.stat-num{ color:#fff; font-weight:700; font-size: 22px; line-height: 1.1; }
+.stat-label{ color:#c8ccd2; font-size: 12px; line-height: 1.1; }
+.its-link{
+  color:#e7e9ee;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin: 4px 8px;
+}
+.its-link.active, .its-link:hover{
+  background: rgba(255,255,255,.08);
+  color:#fff;
+}

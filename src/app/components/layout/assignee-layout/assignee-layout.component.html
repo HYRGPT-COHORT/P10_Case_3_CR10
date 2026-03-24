@@ -1,0 +1,20 @@
+<div class="d-flex">
+  <app-assignee-sidebar
+    [name]="auth.currentUser?.name || ''"
+    [email]="auth.currentUser?.email || ''"
+    [photoUrl]="resolvePhotoUrl(auth.currentUser?.profile)"
+    [issuesAssigned]="issuesAssigned"
+  ></app-assignee-sidebar>
+
+  <div class="flex-grow-1">
+    <app-header
+      title="Issue Tracking System"
+      [showSearch]="true"
+      (searchChange)="onSearchChange($event)"
+    ></app-header>
+
+    <main class="p-3">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+.board-col {
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+.issue-click { cursor: pointer; }
+
+.board-col-header {
+  padding: 10px 12px;
+  border-top: 4px solid #007cb0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.board-col-body {
+  padding: 10px;
+  max-height: 65vh;
+  overflow: auto;
+}
+
+.issue-card {
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 10px;
+}
+
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mini-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.06);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.mini-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mini-initials {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(0,0,0,0.7);
+}

@@ -1,0 +1,105 @@
+<style>
+  .project-page {
+    min-height: 100vh;
+    background: #f6f7f9; /* page bg */
+    display: flex;
+    align-items: center;
+    padding: 24px 0;
+  }
+
+  .project-card-header {
+    background: #1d4f91 !important; /* header bg */
+    color: #ffffff !important;
+  }
+
+  .project-btn {
+    background: #1d4f91; /* primary button */
+    border-color: #1d4f91;
+    color: #ffffff;
+  }
+  .project-btn:hover {
+    background: #245a94; /* hover */
+    border-color: #245a94;
+    color: #ffffff;
+  }
+
+  .project-link {
+    color: #0f6292; /* link */
+  }
+
+  .project-footer {
+    color: #a4b8d2; /* footer text */
+  }
+</style>
+
+<div class="project-page">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+        <div class="card shadow-sm border-0">
+          <div class="card-header text-center fw-semibold project-card-header">
+            Issue Tracking System
+          </div>
+
+          <div class="card-body bg-white text-dark">
+            <div class="fw-semibold mb-3">CREATE PROJECT</div>
+
+            <div *ngIf="message" class="alert alert-success">{{ message }}</div>
+            <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+            <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+              <div class="mb-3">
+                <label class="form-label">Project Name</label>
+                <input
+                  class="form-control"
+                  name="projectName"
+                  [(ngModel)]="model.projectName"
+                  required
+                  maxlength="150"
+                />
+              </div>
+
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Start Date</label>
+                  <input
+                    class="form-control"
+                    type="date"
+                    name="startDate"
+                    [(ngModel)]="model.startDate"
+                    required
+                  />
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label">End Date</label>
+                  <input
+                    class="form-control"
+                    type="date"
+                    name="endDate"
+                    [(ngModel)]="model.endDate"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="d-flex gap-2 mt-3">
+                <button class="btn project-btn" type="submit" [disabled]="f.invalid || submitting">
+                  {{ submitting ? 'Creating...' : 'Create' }}
+                </button>
+
+                <button
+                  class="btn btn-outline-secondary"
+                  type="button"
+                  (click)="f.resetForm()"
+                  [disabled]="submitting"
+                >
+                  Reset
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
